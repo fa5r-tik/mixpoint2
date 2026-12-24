@@ -1,13 +1,10 @@
 import { MapPin, Clock, Phone, MessageCircle, Star } from 'lucide-react'
-import { reviews } from './reviews'
 
-const GOOGLE_REVIEWS_URL = 'https://g.page/r/YOUR_GOOGLE_REVIEWS_LINK/review'
+const GOOGLE_REVIEWS_URL = 'https://www.google.com/search?q=mixpoint&ie=UTF-8#lrd=0x1458571f9e8582df:0x94b1030236ee984e,1,,,,'
 
 export default function App() {
-  const hasReviews = Array.isArray(reviews) && reviews.length > 0
-
   return (
-    <main className="relative min-h-screen w-full flex items-center justify-center px-4 py-8 overflow-x-hidden">
+    <main className="relative min-h-screen w-full flex items-center justify-center px-4 py-8 overflow-hidden">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center scale-105"
@@ -96,63 +93,6 @@ export default function App() {
             <span>آراء العملاء</span>
           </a>
         </div>
-
-        {/* Reviews Marquee */}
-        {hasReviews && (
-          <div className="mt-7 pt-5 border-t border-[#d4a373]/15">
-            <div
-              dir="ltr"
-              className="marquee-wrapper overflow-hidden -mx-2 px-2 select-none"
-              aria-label="آراء العملاء من تقييمات جوجل"
-            >
-              <div className="marquee-track gap-3 pr-3">
-                {[...reviews, ...reviews].map((review, index) => {
-                  const starsCount = Math.max(0, Math.min(5, Math.round(review.rating || 0)))
-                  return (
-                    <article
-                      key={`${review.name}-${index}`}
-                      dir="rtl"
-                      className="w-64 shrink-0 text-right rounded-2xl bg-[#2a211b]/80 border border-[#d4a373]/20 p-3.5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-[#faf6f0] truncate">
-                          {review.name}
-                        </span>
-                        <div className="flex items-center gap-0.5 shrink-0" aria-label={`${starsCount} من 5 نجوم`}>
-                          {Array.from({ length: 5 }).map((_, starIdx) => (
-                            <Star
-                              key={starIdx}
-                              className={`w-3.5 h-3.5 ${
-                                starIdx < starsCount
-                                  ? 'text-[#d4a373] fill-[#d4a373]'
-                                  : 'text-[#d4a373]/30'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                      <p className="mt-2 text-xs text-[#e6ddd1] leading-relaxed line-clamp-3">
-                        {review.text}
-                      </p>
-                      <p className="mt-2 text-[11px] font-semibold text-[#d4a373]/90">
-                        من تقييمات جوجل
-                      </p>
-                    </article>
-                  )
-                })}
-              </div>
-            </div>
-
-            <a
-              href={GOOGLE_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-[#f3dfc1] hover:text-[#d4a373] underline underline-offset-4 transition-colors"
-            >
-              <span>شوف كل التقييمات</span>
-            </a>
-          </div>
-        )}
 
         {/* Social Icons */}
         <div className="mt-7 pt-5 border-t border-[#d4a373]/15 flex items-center justify-center gap-4">
