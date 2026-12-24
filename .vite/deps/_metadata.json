@@ -2,7 +2,30 @@
   "hash": "997912eb",
   "configHash": "1c65972a",
   "lockfileHash": "c43714a3",
-  "browserHash": "0215f138",
-  "optimized": {},
-  "chunks": {}
+  "browserHash": "a2380407",
+  "optimized": {
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "da21a1b5",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "d9ff4b8b",
+      "needsInterop": true
+    },
+    "lucide-react": {
+      "src": "../../node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "03c6e8d7",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-AZ2TTZCI": {
+      "file": "chunk-AZ2TTZCI.js"
+    }
+  }
 }
